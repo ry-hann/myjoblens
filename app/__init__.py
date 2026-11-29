@@ -1,0 +1,1 @@
+"""App layer: retriever, LLM client, and FastAPI/Streamlit entry points."""
