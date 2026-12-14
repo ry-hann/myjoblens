@@ -15,7 +15,16 @@ ROOT = Path(__file__).resolve().parent.parent
 CHROMA_DIR = ROOT / "data" / "chroma"
 COLLECTION_NAME = "myjoblens_corpus"
 EMBED_MODEL_NAME = "BAAI/bge-small-en-v1.5"
-DEFAULT_TOP_K = 5
+
+# top_k is measured, not guessed. Prefill dominates on CPU: the model must
+# read the whole retrieved context before it can emit a token, so latency
+# tracks context size rather than answer length. Measured cold, with
+# Ollama's prefix cache deliberately bypassed:
+#     top_k=3 -> ~47 s, top_k=4 -> ~66 s, top_k=5 -> ~87 s
+# 4 is the point where the retrieved set covers both salary framings the
+# corpus uses (the RM 9,200/month median and the RM 90,000/year average)
+# without paying for a fifth chunk.
+DEFAULT_TOP_K = 4
 
 def get_collection():
     """Open the persistent Chroma collection created by embed.py.

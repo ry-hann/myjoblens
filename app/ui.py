@@ -21,6 +21,8 @@ import urllib.request
 
 import streamlit as st
 
+from app.retriever import DEFAULT_TOP_K
+
 API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
 
 SUGGESTED_QUESTIONS = [
@@ -56,7 +58,7 @@ def health() -> dict:
         return {"status": "error", "error": str(exc)}
 
 
-def ask(question: str, top_k: int = 5) -> dict:
+def ask(question: str, top_k: int = DEFAULT_TOP_K) -> dict:
     """POST /query. Raises on failure so the caller can show the error."""
     return _get_json(
         f"{API_BASE_URL}/query",
