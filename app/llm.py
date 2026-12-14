@@ -19,12 +19,16 @@ import urllib.request
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:latest")
 
-# CPU inference on a 3B model is slow: ~10-40 tokens/sec. A long answer
-# over a ~3000-token context can legitimately take 30-60 seconds.
-DEFAULT_TIMEOUT = 120
+# CPU inference on a 3B model runs at ~10-25 tokens/sec on this machine.
+# A ~70-token answer over a ~4000-token context takes ~7 seconds warm;
+# a contended CPU (e.g. a free cloud host) can take 3-4x longer.
+# The timeout guards against a hung server, not a slow one, so keep it
+# generous.
+DEFAULT_TIMEOUT = 300
+DEFAULT_TIMEOUT = 300
 
 # Cap generation so a verbose prompt cannot run away.
-MAX_TOKENS = 600
+MAX_TOKENS = 300
 
 class OllamaError(RuntimeError):
     """Raised when Ollama is unreachable, missing, or returns an error."""

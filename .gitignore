@@ -63,3 +63,6 @@ data/chroma/
 
 # Eval logs that aren't part of the repo
 eval/results/*.log
+
+# Local API test payloads
+query*.json
