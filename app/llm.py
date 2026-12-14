@@ -25,7 +25,6 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:latest")
 # The timeout guards against a hung server, not a slow one, so keep it
 # generous.
 DEFAULT_TIMEOUT = 300
-DEFAULT_TIMEOUT = 300
 
 # Cap generation so a verbose prompt cannot run away.
 MAX_TOKENS = 300
